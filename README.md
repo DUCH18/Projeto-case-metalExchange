@@ -54,8 +54,7 @@ Análise dos preços históricos de commodities negociadas na London Metal Excha
 - Médias móveis 30d e 90d
 - Volatilidade histórica
 - Correlação entre commodities
-- Contango / Backwardation
-- Performance anual por commodity
+
 
 ### Como Executar
 1. Importe o arquivo `Pergunta_1/lme_relatorio_analitico (1).py` no Databricks
@@ -72,8 +71,6 @@ Análise dos preços históricos de commodities negociadas na London Metal Excha
 | **Commodity mais estável** | Lead — 1.13% |
 | **Maior correlação** | Copper × Tin (0.97) |
 | **Correlação negativa** | Lead × Aluminium (-0.41) |
-| **Backwardation** | Aluminium — sinal de oferta apertada |
-| **Maior contango** | Tin (+325 USD/t) e Nickel (+180 USD/t) |
 
 ---
 
@@ -90,7 +87,6 @@ O arquivo `Pergunta_2.1/case-gcp-diagrm.excalidraw` pode ser aberto em [excalidr
 | Orquestração | Cloud Composer (Airflow) | Agendamento, retry e backfill |
 | Storage | Cloud Storage (GCS) | Data Lake — raw / silver / gold |
 | Transformação | BigQuery | Modelo dimensional — dims e facts |
-| Visualização | Looker Studio | Dashboards analíticos |
 | Observabilidade | Cloud Monitoring + Slack | Alertas de falha e dado zerado |
 
 ### Modelo Medallion (Data Lake)
@@ -105,7 +101,7 @@ GCS
 O particionamento por `year/month/day` no GCS permite reprocessar qualquer partição isoladamente. No Airflow, basta setar `catchup=True` e definir o intervalo de datas desejado.
 
 ### Observabilidade
-- `on_failure_callback` em todas as tasks → envia alerta no Slack com DAG, task, data e link para logs
+- `on_failure_callback` em todas as tasks -> envia alerta no Slack com DAG, task, data e link para logs
 - Cloud Function retorna `500` em caso de erro → Airflow marca task como falha e aciona retry
 - Validação de dados zerados no Python antes de salvar no Silver — falha explícita se detectado
 
@@ -212,7 +208,6 @@ pyarrow
 | Google Cloud Storage | Data Lake (raw / silver) |
 | BigQuery | Data Warehouse (gold) |
 | Cloud Composer | Airflow gerenciado no GCP |
-| Looker Studio | Visualização e dashboards |
 | Databricks | Análise exploratória e relatório |
 | Plotly | Visualizações interativas |
 | dbt (futuro) | Evolução para transformações versionadas |
